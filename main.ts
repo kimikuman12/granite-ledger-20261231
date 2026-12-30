@@ -15,6 +15,8 @@ mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
+// Caps match the bounty: 3-4 screenshots, each at most 256 KiB, and the
+// dossier itself stays under the 1.5 MiB judge limit.
 const dossier = buildDossier(out, {
   text_max_bytes: 1048576,
   screenshots: { max: 4, max_bytes: 262144 },
